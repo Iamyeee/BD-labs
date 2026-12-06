@@ -1,2 +1,8 @@
+/*
+  Warnings:
+
+  - You are about to drop the column `description` on the `categories` table. All the data in the column will be lost.
+
+*/
 -- AlterTable
-ALTER TABLE "products" ADD COLUMN     "in_stock" BOOLEAN NOT NULL DEFAULT true;
+ALTER TABLE "categories" DROP COLUMN "description";
