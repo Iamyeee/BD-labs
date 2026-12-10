@@ -7,17 +7,16 @@ FROM products;
 
 SELECT
     status,
-    COUNT(*) AS orders_count,
-    SUM(total_amount) AS total_sum
+    COUNT(*) AS orders_count
 FROM orders
 GROUP BY status;
 
 SELECT
     status,
-    SUM(total_amount) AS total_sum
+    COUNT(*) AS orders_count
 FROM orders
 GROUP BY status
-HAVING SUM(total_amount) > 25000;
+HAVING COUNT(*) >= 1;
 
 SELECT
     customer_id,
@@ -28,14 +27,14 @@ GROUP BY customer_id;
 SELECT
     o.order_id,
     c.full_name,
-    o.total_amount
+    o.status
 FROM orders o
 INNER JOIN customers c ON o.customer_id = c.customer_id;
 
 SELECT
     c.full_name,
     o.order_id,
-    o.total_amount
+    o.status
 FROM customers c
 LEFT JOIN orders o ON c.customer_id = o.customer_id;
 
@@ -63,3 +62,17 @@ SELECT
 FROM products
 GROUP BY category_id
 HAVING AVG(price) > (SELECT AVG(price) FROM products);
+
+SELECT
+    c.full_name,
+    COUNT(o.order_id) AS orders_count
+FROM customers c
+LEFT JOIN orders o ON c.customer_id = o.customer_id
+GROUP BY c.full_name;
+
+SELECT
+    p.name AS product_name,
+    COUNT(oi.order_id) AS orders_with_product
+FROM order_items oi
+RIGHT JOIN products p ON oi.product_id = p.product_id
+GROUP BY p.name;
